@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #0b1017;
+    color: #f1f5f9;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+/* Figma-inspired subtle dot pattern for hero diagram */
+.bg-dot-mint {
+  background-image: radial-gradient(rgba(94, 232, 182, 0.16) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes hubPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(94, 232, 182, 0.28), 0 0 28px rgba(94, 232, 182, 0.18);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(94, 232, 182, 0), 0 0 38px rgba(94, 232, 182, 0.34);
+  }
+}
+
+.animate-card-in {
+  animation: fadeUpIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-pop-in {
+  animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-in {
+  animation: modalIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-bar-grow {
+  transform-origin: bottom;
+  animation: barGrow 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-flow-line {
+  stroke-dasharray: 5 7;
+  animation: flowDash 1.4s linear infinite;
+}
+
+.animate-hub-pulse {
+  animation: hubPulse 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-in,
+  .animate-pop-in,
+  .animate-modal-in,
+  .animate-bar-grow,
+  .animate-flow-line,
+  .animate-hub-pulse {
+    animation: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b1017;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #233042;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #33455e;
+}
